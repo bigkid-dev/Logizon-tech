@@ -1,171 +1,136 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { BrandLogo } from "./ui/DecorativeElements";
 
-const divisions = [
-  { label: "Edutech", href: "/divisions/edutech" },
-  { label: "Fintech", href: "/divisions/fintech" },
-  { label: "FaithTech", href: "/divisions/faithtech" },
-  { label: "Logistics", href: "/divisions/logistics" },
-  { label: "For Developers", href: "/divisions/developers" },
-  { label: "For Companies", href: "/divisions/companies" },
+const navLinks = [
+  { label: "ExamSling", href: "/products/examsling" },
+  { label: "Products", href: "/products" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [divOpen, setDivOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 100,
-        transition: "all 0.3s ease",
-        background: scrolled ? "rgba(10,10,10)" : "rgba(10,10,10)",
-        backdropFilter: scrolled ? "blur(20px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
-      }}
+      className={`sticky top-0 z-50 transition-all ${
+        scrolled
+          ? "bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs"
+          : "bg-white/80 backdrop-blur-sm border-b border-slate-100"
+      }`}
     >
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            height: 72,
-          }}
-        >
-          {/* Logo */}
-          <Link
-            href="/"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 10,
-              textDecoration: "none",
-            }}
-          >
-            <Image
-              src="/logizon-logo.png"
-              alt="Logizon"
-              width={42}
-              height={42}
-            />
-            <span
-              style={{
-                fontFamily: "Space Grotesk, sans-serif",
-                fontWeight: 700,
-                fontSize: 18,
-                color: "#fff",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              LOGIZON
+      <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+        <div className="flex h-[72px] items-center justify-between">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <BrandLogo className="w-9 h-9 transition-transform group-hover:scale-105" />
+            <span className="font-display font-extrabold text-2xl tracking-tight text-[#1E1B4B]">
+              Logizon
             </span>
           </Link>
 
-          {/* Desktop nav */}
-          <nav
-            style={{ display: "flex", alignItems: "center", gap: 4 }}
-            className="hidden-mobile"
-          >
-            <Link href="/about" style={navLinkStyle}>
-              About
-            </Link>
-            <Link href="/products" style={navLinkStyle}>
-              Products
-            </Link>
-            <Link href="/about#careers" style={navLinkStyle}>
-              Careers
-            </Link>
-            <Link href="/contact" style={navLinkStyle}>
-              Contact
-            </Link>
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-8">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`text-sm transition-colors ${
+                  isActive(link.href)
+                    ? "font-semibold text-[#6C5CE7]"
+                    : "font-medium text-slate-600 hover:text-[#1E1B4B]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
-          {/* Mobile toggle */}
+          {/* Right Action Buttons */}
+          <div className="hidden md:flex items-center gap-4">
+            <Link
+              href="/portal-login"
+              className="px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-[#6C5CE7]"
+            >
+              Client portal
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-full bg-[#6C5CE7] px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition-all hover:-translate-y-0.5 hover:bg-[#5A45E4]"
+            >
+              Book a demo
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
           <button
-            onClick={() => setOpen(!open)}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              color: "#fff",
-              display: "none",
-            }}
-            className="show-mobile"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 text-slate-600 hover:text-[#1E1B4B] focus:outline-none"
+            aria-label="Toggle menu"
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div
-          style={{
-            background: "#111",
-            borderTop: "1px solid rgba(255,255,255,0.06)",
-            padding: "16px 24px 24px",
-          }}
-        >
-          {[
-            { label: "About", href: "/about" },
-            { label: "Products", href: "/products" },
-            { label: "Contact", href: "/contact" }
-          ].map((item) => (
+      {/* Mobile Menu Dropdown */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-slate-200 px-6 py-6 space-y-4 shadow-xl">
+          <div className="flex flex-col space-y-3">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className={`rounded-lg px-3 py-2 text-base transition-colors ${
+                  isActive(link.href)
+                    ? "bg-[#EDE9FE] font-semibold text-[#6C5CE7]"
+                    : "font-medium text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-slate-100 flex flex-col gap-3">
             <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              style={{
-                display: "block",
-                padding: "12px 0",
-                color: "#aaa",
-                textDecoration: "none",
-                fontSize: 15,
-                fontWeight: 500,
-                borderBottom: "1px solid rgba(255,255,255,0.04)",
-              }}
+              href="/portal-login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-2.5 text-center text-sm font-semibold text-slate-700 hover:text-[#6C5CE7]"
             >
-              {item.label}
+              Client portal
             </Link>
-          ))}
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full rounded-full bg-[#6C5CE7] py-3 text-center text-sm font-semibold text-white shadow-md shadow-indigo-200 hover:bg-[#5A45E4]"
+            >
+              Book a demo
+            </Link>
+          </div>
         </div>
       )}
-
-      <style>{`
-        @media (max-width: 768px) {
-          .hidden-mobile { display: none !important; }
-          .show-mobile { display: block !important; }
-        }
-        @media (min-width: 769px) {
-          .show-mobile { display: none !important; }
-        }
-      `}</style>
     </header>
   );
 }
-
-const navLinkStyle: React.CSSProperties = {
-  color: "#aaa",
-  textDecoration: "none",
-  fontSize: 13,
-  fontWeight: 500,
-  padding: "8px 14px",
-  borderRadius: 8,
-  transition: "color 0.15s",
-  letterSpacing: "0.01em",
-};

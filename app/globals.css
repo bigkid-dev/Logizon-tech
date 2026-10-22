@@ -1,55 +1,119 @@
 @import "tailwindcss";
 
+/* Design tokens, registered with Tailwind so they generate utilities:
+   bg-brand / text-brand, text-ink, bg-surface, font-display, etc.
+   NOTE: tailwind.config.ts is NOT loaded by Tailwind v4 — this block is the
+   single source of truth for the theme. */
+@theme {
+  --color-brand: #6c5ce7;
+  --color-brand-hover: #5a45e4;
+  --color-brand-soft: #ede9fe;
+  --color-ink: #1e1b4b;
+  --color-body: #4b5563;
+  --color-surface: #fafbff;
+  --color-accent: #fbbf24;
+  --color-accent-soft: #fef3c7;
+
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
 :root {
-  --bg: #0d0f1a;
-  --bg-secondary: #131629;
-  --bg-card: #181c2e;
-  --bg-card-hover: #1e2238;
-  --border: rgba(255,255,255,0.07);
-  --border-hover: rgba(255,255,255,0.13);
-  --text-primary: #eef0f8;
-  --text-secondary: #8b90b0;
-  --text-muted: #4a5070;
-  --accent: #7c6bfa;
-  --accent-blue: #4f8ef7;
-  --accent-glow: rgba(124,107,250,0.15);
-  --accent-blue-glow: rgba(79,142,247,0.12);
-  --white: #ffffff;
+  --bg: #ffffff;
+  --bg-subtle: #f9faff;
+  --bg-card: #ffffff;
+  --text-heading: #1e1b4b;
+  --text-body: #4b5563;
+  --text-muted: #94a3b8;
+  --primary: #6c5ce7;
+  --primary-hover: #5b4ae3;
+  --primary-light: #ede9fe;
+  --accent-yellow: #fbbf24;
+  --accent-yellow-light: #fef3c7;
+  --border-subtle: #f1f5f9;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* Base styles live in @layer base so Tailwind utilities (which are layered)
+   can still override them. Unlayered CSS beats ALL layered CSS in the cascade,
+   so a bare `* { margin: 0; padding: 0 }` here would silently kill every
+   p-*, m-*, gap-* utility on the site. Tailwind's preflight already resets
+   margins/padding/box-sizing, so we must not repeat it outside a layer. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* overflow-x on <body> breaks `position: sticky` on the navbar.
+       `clip` on <html> contains horizontal overflow without creating a
+       scroll container, so sticky keeps working. */
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--text-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Accent underline on a highlighted word.
+   Drawn as a child element rather than a negative z-index pseudo-element so it
+   never fights the parent's stacking context, and it wraps on small screens. */
+.brush-highlight {
+  position: relative;
+  display: inline-block;
+  white-space: normal;
 }
 
-body {
-  background: var(--bg);
-  color: var(--text-primary);
-  font-family: 'Inter', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+.brush-highlight::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0.08em;
+  height: 0.28em;
+  background: var(--accent-yellow);
+  border-radius: 999px;
+  opacity: 0.55;
+  z-index: -1;
 }
 
-.font-display {
-  font-family: 'Space Grotesk', sans-serif;
+/* The highlighted word must sit above its own underline. */
+.brush-highlight > * ,
+.brush-highlight {
+  isolation: isolate;
+}
+
+/* Floating animation for hero UI badges */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; opacity: 0.4; }
-
-/* Noise overlay */
-.noise::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f8fafc; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }

@@ -1,79 +1,110 @@
 "use client";
-import Image from "next/image";
+import React, { useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/ui/DecorativeElements";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
 
 export default function PortalLoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
   return (
-    <div style={{
-      minHeight: "100vh", background: "#080808",
-      display: "flex", alignItems: "center", justifyContent: "center", padding: 24,
-    }}>
-      {/* Background glow */}
-      <div style={{
-        position: "fixed", top: "40%", left: "50%", transform: "translate(-50%, -50%)",
-        width: 600, height: 600, borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(74,222,128,0.04) 0%, transparent 70%)",
-        pointerEvents: "none",
-      }} />
+    <div className="min-h-screen bg-gradient-to-b from-[#FBFBFF] via-white to-white flex items-center justify-center p-6 relative overflow-hidden">
+      {/* Ambient Glows */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-gradient-to-tr from-[#6C5CE7]/10 to-[#FBBF24]/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div style={{ width: "100%", maxWidth: 420, position: "relative", zIndex: 1 }}>
-        {/* Logo */}
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 48 }}>
-          <Image src="/logizon-loo.png" alt="Logizon" width={52} height={52} style={{ filter: "invert(1)", marginBottom: 16 }} />
-          <h1 style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: 20, color: "#fff", letterSpacing: "-0.02em" }}>LOGIZON</h1>
-          <p style={{ fontSize: 12, color: "#444", marginTop: 4, letterSpacing: "0.1em" }}>STAFF PORTAL</p>
-        </div>
+      {/* Top Home Link */}
+      <Link
+        href="/"
+        className="absolute top-8 left-8 flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#6C5CE7] transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Back to Home
+      </Link>
 
-        {/* Card */}
-        <div style={{
-          background: "#111", border: "1px solid rgba(255,255,255,0.07)",
-          borderRadius: 20, padding: "40px 36px",
-        }}>
-          <h2 style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: 22, color: "#fff", marginBottom: 6 }}>
-            Sign in
-          </h2>
-          <p style={{ fontSize: 13, color: "#555", marginBottom: 32 }}>Access your workspace and tasks.</p>
-
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <label style={labelStyle}>Work Email</label>
-              <input type="email" placeholder="you@logizon.tech" style={inputStyle} />
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <label style={labelStyle}>Password</label>
-                <a href="#" style={{ fontSize: 11, color: "#555", textDecoration: "none" }}>Forgot?</a>
-              </div>
-              <input type="password" placeholder="••••••••••" style={inputStyle} />
-            </div>
-
-            <Link href="/portal" style={{
-              display: "block", textAlign: "center", marginTop: 8,
-              background: "#fff", color: "#0a0a0a",
-              fontWeight: 700, fontSize: 14, padding: "14px",
-              borderRadius: 100, textDecoration: "none",
-              transition: "opacity 0.15s",
-            }}>
-              Sign In
-            </Link>
-          </div>
-
-          <p style={{ fontSize: 11, color: "#333", textAlign: "center", marginTop: 24, lineHeight: 1.6 }}>
-            Access is restricted to Logizon staff.<br />Contact your administrator for access.
+      <div className="w-full max-w-md relative z-10">
+        {/* Brand Header */}
+        <div className="flex flex-col items-center mb-8 text-center">
+          <BrandLogo className="w-12 h-12 mb-3" />
+          <h1 className="font-display font-extrabold text-2xl tracking-tight text-[#1E1B4B]">
+            Logizon
+          </h1>
+          <p className="text-xs uppercase tracking-widest text-[#6C5CE7] font-bold mt-1">
+            Enterprise Client &amp; Staff Portal
           </p>
         </div>
 
-        <Link href="/" style={{ display: "block", textAlign: "center", marginTop: 24, fontSize: 12, color: "#333", textDecoration: "none" }}>
-          ← Back to logizon.tech
-        </Link>
+        {/* Card */}
+        <div className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-100 shadow-2xl shadow-indigo-100/70">
+          <h2 className="text-2xl font-bold text-[#1E1B4B] mb-2">Welcome Back</h2>
+          <p className="text-sm text-slate-500 mb-8 leading-relaxed">
+            Enter your credentials to access your dashboard and workspace.
+          </p>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              window.location.href = "/portal";
+            }}
+            className="space-y-5"
+          >
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Work Email
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#FAFBFF] border border-slate-200 text-sm text-[#1E1B4B] focus:outline-none focus:border-[#6C5CE7] transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Password
+                </label>
+                <a href="#" className="text-xs text-[#6C5CE7] hover:underline font-semibold">
+                  Forgot?
+                </a>
+              </div>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#FAFBFF] border border-slate-200 text-sm text-[#1E1B4B] focus:outline-none focus:border-[#6C5CE7] transition-colors"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3.5 rounded-full bg-[#6C5CE7] hover:bg-[#5A45E4] text-white font-bold text-sm tracking-wide shadow-lg shadow-indigo-200 transition-all hover:scale-[1.01]"
+            >
+              Sign In to Workspace
+            </button>
+          </form>
+
+          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+            <p className="text-xs text-slate-400">
+              Don&apos;t have an enterprise account?{" "}
+              <Link href="/contact" className="text-[#6C5CE7] font-semibold hover:underline">
+                Contact Sales
+              </Link>
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
-
-const labelStyle: React.CSSProperties = { fontSize: 11, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#555" };
-const inputStyle: React.CSSProperties = {
-  background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)",
-  borderRadius: 10, padding: "13px 16px", color: "#fff", fontSize: 14,
-  outline: "none", fontFamily: "Inter, sans-serif",
-};

@@ -1,82 +1,118 @@
-"use client";
 import Link from "next/link";
-import Image from "next/image";
+import { Mail, MapPin } from "lucide-react";
+import { BrandLogo } from "./ui/DecorativeElements";
+import { company, products } from "@/lib/content";
 
-const divisions = [
-  { label: "Edutech", href: "/divisions/edutech" },
-  { label: "Fintech", href: "/divisions/fintech" },
-  { label: "FaithTech", href: "/divisions/faithtech" },
-  { label: "Logistics", href: "/divisions/logistics" },
-  { label: "For Developers", href: "/divisions/developers" },
-  { label: "For Companies", href: "/divisions/companies" },
-];
-
-const products = [
-  { label: "PassCBT", href: "https://passcbt.com", external: true },
-  { label: "LogiPay", href: "https://logipay.tech", external: true },
-  { label: "Chrafty", href: "https://chrafty.com", external: true },
-  { label: "Learnly", href: "/products" },
-  { label: "SprayCash", href: "/products" },
-  { label: "Shoyah", href: "/products" },
+const columns = [
+  {
+    heading: "Products",
+    links: [
+      { label: "ExamSling", href: "/products/examsling" },
+      { label: "All products", href: "/products" },
+      ...products
+        .filter((p) => p.href)
+        .map((p) => ({ label: p.name, href: p.href! })),
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Services", href: "/services" },
+      { label: "Notes", href: "/blog" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    heading: "For schools",
+    links: [
+      { label: "Book a demo", href: "/contact" },
+      { label: "How ExamSling works", href: "/products/examsling" },
+      { label: "Client portal", href: "/portal-login" },
+    ],
+  },
 ];
 
 export default function Footer() {
   return (
-    <footer style={{ background: "#080808", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 80, paddingBottom: 40 }}>
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 24px" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48, marginBottom: 64 }}>
+    <footer className="border-t border-slate-100 bg-white pt-16 pb-10 text-sm text-slate-600">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 border-b border-slate-100 pb-12 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
           {/* Brand */}
-          <div>
-            <Link href="/" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", marginBottom: 20 }}>
-              <Image src="/logizon-logo.png" alt="Logizon" width={36} height={36} />
-              <span style={{ fontFamily: "Space Grotesk, sans-serif", fontWeight: 700, fontSize: 16, color: "#fff" }}>LOGIZON</span>
+          <div className="space-y-5 lg:col-span-2">
+            <Link href="/" className="flex items-center gap-2.5">
+              <BrandLogo className="h-8 w-8" />
+              <span className="font-display text-2xl font-extrabold tracking-tight text-[#1E1B4B]">
+                Logizon
+              </span>
             </Link>
-            <p style={{ color: "#fff", fontSize: 13, lineHeight: 1.7, maxWidth: 280 }}>
-              Building Africa's next generation of technology companies across education, finance, faith, logistics, and beyond.
+
+            <p className="max-w-sm leading-relaxed text-slate-600">
+              {company.tagline} A Nigerian product company — makers of{" "}
+              <Link
+                href="/products/examsling"
+                className="font-semibold text-[#1E1B4B] hover:text-[#6C5CE7]"
+              >
+                ExamSling
+              </Link>
+              .
             </p>
-            <p style={{ color: "#333", fontSize: 12, marginTop: 20 }}>Abeokuta, Ogun State, Nigeria</p>
+
+            <ul className="space-y-2.5 text-slate-600">
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                <a
+                  href={`mailto:${company.email}`}
+                  className="hover:text-[#6C5CE7]"
+                >
+                  {company.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+                {company.location}
+              </li>
+            </ul>
           </div>
 
-          {/* Divisions */}
-          <div>
-            <h4 style={{ color: "#fff", fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 20 }}>Divisions</h4>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {divisions.map(d => (
-                <Link key={d.href} href={d.href} style={{ color: "#fff", fontSize: 13, textDecoration: "none" }}>
-                  {d.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Products */}
-          <div>
-            <h4 style={{ color: "#fff", fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 20 }}>Products</h4>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {products.map(p => (
-                <Link key={p.label} href={p.href} target={p.external ? "_blank" : undefined} style={{ color: "#fff", fontSize: 13, textDecoration: "none" }}>
-                  {p.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 style={{ color: "#fff", fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 20 }}>Company</h4>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {[{ label: "About", href: "/about" }, { label: "Products", href: "/products" }, { label: "Careers", href: "/about#careers" }, { label: "Contact", href: "/contact" }].map(item => (
-                <Link key={item.href} href={item.href} style={{ color: "#fff", fontSize: 13, textDecoration: "none" }}>
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+          {/* Link columns */}
+          {columns.map((col) => (
+            <nav key={col.heading} aria-label={col.heading}>
+              <h2 className="mb-4 text-sm font-bold tracking-wide text-[#1E1B4B]">
+                {col.heading}
+              </h2>
+              <ul className="space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={`${col.heading}-${l.label}`}>
+                    {l.href.startsWith("http") ? (
+                      <a
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-[#6C5CE7]"
+                      >
+                        {l.label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={l.href}
+                        className="transition-colors hover:text-[#6C5CE7]"
+                      >
+                        {l.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: 32, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <p style={{ color: "#333", fontSize: 12 }}>© {new Date().getFullYear()} Logizon Technologies. All rights reserved.</p>
-          <p style={{ color: "#222", fontSize: 11, letterSpacing: "0.05em" }}>BUILT IN NIGERIA</p>
+        <div className="flex flex-col items-center justify-between gap-3 pt-7 text-xs text-slate-400 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {company.name}. All rights reserved.
+          </p>
+          <p>Built in {company.location}.</p>
         </div>
       </div>
     </footer>

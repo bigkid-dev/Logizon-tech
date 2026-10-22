@@ -5,30 +5,26 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.logizon.com.ng"),
 
   title: {
-    default: "Logizon Technologies — Building Africa's Digital Future",
+    default: "Logizon Technologies — Makers of ExamSling",
     template: "%s | Logizon Technologies",
   },
 
   description:
-    "Logizon Technologies is a Nigerian software company building AI-first products across Edutech, Fintech, FaithTech, Logistics, and developer infrastructure. Products include PassCBT, LogiPay, Chrafty, and more.",
+    "Logizon Technologies is a Nigerian product company. We build and run our own software — led by ExamSling, the system schools use to run exams, classrooms, attendance and accounts on their own network.",
 
   keywords: [
+    "ExamSling",
+    "CBT software Nigeria",
+    "offline exam software",
+    "computer based test school",
+    "school exam software Nigeria",
+    "WAEC NECO JAMB CBT practice",
+    "school management software Nigeria",
+    "AI exam marking",
     "Nigerian software company",
-    "African tech startup",
-    "edutech Nigeria",
-    "fintech Nigeria",
-    "CBT exam prep Nigeria",
-    "JAMB WAEC preparation",
-    "online payments Nigeria",
-    "church management software Nigeria",
-    "logistics software Nigeria",
-    "developer APIs Nigeria",
-    "custom software development Nigeria",
-    "PassCBT",
+    "Logizon",
     "LogiPay",
     "Chrafty",
-    "Logizon",
-    "African SaaS",
   ],
 
   authors: [
@@ -48,26 +44,25 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: "https://www.logizon.com.ng",
     siteName: "Logizon Technologies",
-    title: "Logizon Technologies — Building Africa's Digital Future",
+    title: "Logizon Technologies — Makers of ExamSling",
     description:
-      "Six divisions. One mission. AI-first software for education, payments, ministry, logistics, and more — built in Nigeria for Africa.",
+      "Software built in Nigeria, for how Africa actually works. ExamSling runs a school's entire exam over its own network — no internet required.",
     images: [
       {
         url: "/og-image.png", // add a 1200x630 OG image to your /public folder
         width: 1200,
         height: 630,
-        alt: "Logizon Technologies — Built in Nigeria",
+        alt: "Logizon Technologies — makers of ExamSling",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Logizon Technologies — Building Africa's Digital Future",
+    title: "Logizon Technologies — Makers of ExamSling",
     description:
-      "AI-first software across Edutech, Fintech, FaithTech, Logistics & more. Built in Nigeria for Africa.",
+      "ExamSling runs a school's entire exam over its own network — no internet required. Built in Nigeria by Logizon.",
     images: ["/og-image.png"],
-    // creator: "@logizon", // uncomment and update when you have a Twitter/X handle
   },
 
   robots: {
@@ -106,7 +101,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="noise">{children}</body>
+      <body className="bg-white text-[#4b5563] antialiased selection:bg-[#ede9fe] selection:text-[#6c5ce7]">{children}</body>
     </html>
   );
 }

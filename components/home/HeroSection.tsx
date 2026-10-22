@@ -1,131 +1,80 @@
-"use client";
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { ArrowRight, WifiOff, ShieldCheck, Clock } from "lucide-react";
+import ExamControlRoom from "./ExamControlRoom";
 
+/**
+ * Homepage hero. Logizon leads, ExamSling is the proof.
+ * Static by design — no client JS needed above the fold.
+ */
 export default function HeroSection() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const particles: { x: number; y: number; vx: number; vy: number; size: number; opacity: number }[] = [];
-    for (let i = 0; i < 80; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.3,
-        vy: (Math.random() - 0.5) * 0.3,
-        size: Math.random() * 1.5 + 0.5,
-        opacity: Math.random() * 0.4 + 0.1,
-      });
-    }
-
-    let animId: number;
-    function draw() {
-      if (!ctx || !canvas) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(232,245,233,${p.opacity})`;
-        ctx.fill();
-      });
-      animId = requestAnimationFrame(draw);
-    }
-    draw();
-    return () => cancelAnimationFrame(animId);
-  }, []);
-
   return (
-    <section style={{
-      position: "relative", height: "100vh", minHeight: 700,
-      display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-      overflow: "hidden",
-    }}>
-      {/* Particle canvas */}
-      <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, opacity: 0.6, pointerEvents: "none" }} />
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#FAFBFF] via-white to-white pt-16 pb-20 md:pt-24 md:pb-28">
+      {/* Ambient glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#6C5CE7]/10 via-[#6C5CE7]/5 to-[#FBBF24]/10 blur-3xl"
+      />
 
-      {/* Radial glow */}
-      <div style={{
-        position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)",
-        width: 800, height: 800, borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(74,222,128,0.06) 0%, transparent 70%)",
-        pointerEvents: "none",
-      }} />
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        {/* Copy */}
+        <div className="lg:col-span-6">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            Building from Lagos, Nigeria
+          </span>
 
-      {/* Content */}
-      <div style={{ position: "relative", zIndex: 2, textAlign: "center", padding: "0 24px", maxWidth: 900 }}>
-        {/* Logo mark */}
-        <div style={{ display: "flex", justifyContent: "center", marginBottom: 40 }}>
-          <Image src="/logizon-log.png" alt="Logizon" width={80} height={80}
-            style={{ filter: "invert(1)", opacity: 0.9 }} />
+          <h1 className="font-display mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1E1B4B] sm:text-5xl lg:text-[56px]">
+            Software built in Nigeria, for how Africa{" "}
+            <span className="brush-highlight">actually works</span>.
+          </h1>
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Logizon Technologies is a product company. We build and run our own
+            software — starting with{" "}
+            <strong className="font-semibold text-[#1E1B4B]">ExamSling</strong>,
+            the system schools use to run exams, classrooms, attendance and
+            accounts, entirely on their own network.
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <Link
+              href="/products/examsling"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#6C5CE7] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition-all hover:-translate-y-0.5 hover:bg-[#5A45E4] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6C5CE7]"
+            >
+              Explore ExamSling
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-sm font-semibold text-[#1E1B4B] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#6C5CE7] hover:text-[#6C5CE7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6C5CE7]"
+            >
+              Talk to us
+            </Link>
+          </div>
+
+          {/* Proof points */}
+          <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-slate-600">
+            {[
+              { icon: WifiOff, label: "Runs on your own network" },
+              { icon: ShieldCheck, label: "Teacher-approved AI marking" },
+              { icon: Clock, label: "Exams, bursary, attendance" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-2">
+                <Icon className="h-4 w-4 shrink-0 text-[#6C5CE7]" />
+                <span className="font-medium">{label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Eyebrow */}
-        <p style={{
-          fontSize: 11, fontWeight: 600, letterSpacing: "0.25em", textTransform: "uppercase",
-          color: "#4ade80", marginBottom: 24,
-        }}>Logizon Technologies</p>
-
-        {/* Headline */}
-        <h1 style={{
-          fontFamily: "Space Grotesk, sans-serif",
-          fontWeight: 700,
-          fontSize: "clamp(3rem, 7vw, 6rem)",
-          lineHeight: 1.05,
-          letterSpacing: "-0.03em",
-          color: "#fff",
-          marginBottom: 28,
-        }}>
-          Building Africa's<br />
-          <span style={{ color: "rgba(255,255,255,0.3)" }}>Digital Future.</span>
-        </h1>
-
-        {/* Sub */}
-        <p style={{ fontSize: 16, color: "#666", lineHeight: 1.7, maxWidth: 520, margin: "0 auto 48px" }}>
-          Six divisions. One mission. We build technology that works for Africa —
-          in education, finance, faith, logistics, and beyond.
-        </p>
-
-        {/* CTAs */}
-        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <Link href="/about" style={{
-            background: "#fff", color: "#0a0a0a",
-            fontWeight: 600, fontSize: 14, padding: "14px 32px",
-            borderRadius: 100, textDecoration: "none", letterSpacing: "0.01em",
-            transition: "opacity 0.15s",
-          }}>
-            Learn More
-          </Link>
-          <Link href="/products" style={{
-            background: "transparent", color: "#fff",
-            fontWeight: 500, fontSize: 14, padding: "13px 32px",
-            borderRadius: 100, textDecoration: "none",
-            border: "1px solid rgba(255,255,255,0.2)",
-            transition: "border-color 0.15s",
-          }}>
-            Explore Products
-          </Link>
+        {/* Product frame */}
+        <div className="lg:col-span-6">
+          <ExamControlRoom />
         </div>
-      </div>
-
-      {/* Scroll indicator */}
-      <div style={{ position: "absolute", bottom: 40, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, opacity: 0.4 }}>
-        <div style={{ width: 1, height: 48, background: "linear-gradient(to bottom, transparent, #fff)" }} />
-        <p style={{ fontSize: 10, letterSpacing: "0.15em", textTransform: "uppercase", color: "#fff" }}>Scroll</p>
       </div>
     </section>
   );

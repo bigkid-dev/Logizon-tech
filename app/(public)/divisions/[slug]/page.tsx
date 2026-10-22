@@ -12,7 +12,7 @@ const divisionData: Record<string, {
     sub: "From exam prep to AI-powered personalized learning, we are building the tools that students and schools in Africa deserve.",
     body: "Africa has millions of students who are intelligent, ambitious, and ready to learn — but the software available to them hasn't kept pace. We started with CBT exam preparation and expanded to full school management, custom CBT center software, and an AI-first adaptive learning platform.",
     products: [
-      { name: "PassCBT", desc: "Practice past questions for WAEC, JAMB, NECO and more. Trusted by thousands of students across Nigeria.", url: "https://passcbt.com", status: "Live" },
+      { name: "ExamSling", desc: "A complete CBT platform for schools. Build the question bank, run the exam over your own network with no internet, and mark objectives the moment a paper is submitted.", url: "/products/examsling", status: "Live" },
       { name: "Schoolrisma", desc: "White-label CBT and school management software for institutions, CBT centers, and examination bodies.", status: "Live" },
       { name: "Learnly", desc: "AI-powered adaptive learning platform with visual, personalized lessons. Built for students and lifelong learners.", status: "In Development" },
     ],

@@ -1,1 +1,37 @@
-<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1155 1000"><path d="m577.3 0 577.4 1000H0z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 580" fill="none">
+
+  <!-- Rounded square background -->
+  <rect x="100" y="40" width="300" height="300" rx="60" ry="60" fill="#1a2260"/>
+
+  <!-- Letter L (white) -->
+  <rect x="155" y="105" width="55" height="175" rx="6" fill="white"/>
+  <rect x="155" y="225" width="140" height="55" rx="6" fill="white"/>
+
+  <!-- Teal dot -->
+  <circle cx="330" cy="125" r="32" fill="#2ec4a5"/>
+
+  <!-- "Logizon" text -->
+  <text
+    x="250"
+    y="420"
+    font-family="'Space Grotesk', 'Inter', Arial, sans-serif"
+    font-size="72"
+    font-weight="700"
+    fill="#1a2260"
+    text-anchor="middle"
+    letter-spacing="-1"
+  >Logizon</text>
+
+  <!-- "TECHNOLOGIES" subtext -->
+  <text
+    x="250"
+    y="468"
+    font-family="'Inter', Arial, sans-serif"
+    font-size="22"
+    font-weight="400"
+    fill="#6b7ab5"
+    text-anchor="middle"
+    letter-spacing="5"
+  >TECHNOLOGIES</text>
+
+</svg>

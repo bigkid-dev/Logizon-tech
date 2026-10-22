@@ -1,267 +1,127 @@
-// app/about/page.tsx
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Compass, Hammer, HeartHandshake } from "lucide-react";
+import PageHeader from "@/components/ui/PageHeader";
+import { company } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Logizon Technologies is a Nigerian product company building software that works in the conditions it is actually used in — starting with ExamSling.",
+  alternates: { canonical: "/about" },
+};
+
+const principles = [
+  {
+    icon: Compass,
+    title: "Build for the conditions, not the brochure",
+    body: "Power cuts, patchy networks and shared machines are not edge cases here — they are Tuesday. Our software assumes them and keeps working anyway.",
+  },
+  {
+    icon: Hammer,
+    title: "We run what we build",
+    body: "Logizon is a product company before it is an agency. We ship our own software, support it in the field, and fix what breaks. That feedback loop is the product.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "A person always has the last word",
+    body: "We use AI where it genuinely saves hours — grading theory answers, converting past papers into question banks. It never gets the final say. A teacher's override always wins.",
+  },
+];
+
 export default function AboutPage() {
-  const values = [
-    {
-      title: "AI-First",
-      desc: "We build AI into every product from day one, not as an afterthought.",
-    },
-    {
-      title: "Africa-Focused",
-      desc: "Every decision is made with the African user, context, and infrastructure in mind.",
-    },
-    {
-      title: "Ship Fast",
-      desc: "We believe in getting real products to real users and iterating from there.",
-    },
-    {
-      title: "Full Stack",
-      desc: "From mobile apps to backend APIs, we own the entire product lifecycle.",
-    },
-  ];
-
   return (
-    <main style={{ background: "white" }}>
-      {/* Hero */}
-      <section style={{ padding: "120px 32px 80px" }}>
-        <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-          <h1
-            style={{
-              fontSize: "clamp(44px, 8vw, 72px)",
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-              color: "#171717",
-              lineHeight: 1.1,
-              marginBottom: 32,
-            }}
-          >
-            We are a technology
-            <br />
-            <span style={{ color: "#999" }}>company from Nigeria.</span>
-          </h1>
-          <p
-            style={{
-              fontSize: 18,
-              color: "#666",
-              lineHeight: 1.5,
-              maxWidth: 600,
-            }}
-          >
-            Logizon Technologies is a multi-vertical software company building
-            AI-first products across education, finance, faith, logistics, and
-            developer infrastructure. We are headquartered in Ibadan, Oyo State,
-            Nigeria.
-          </p>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section style={{ padding: "80px 32px", borderTop: "1px solid #eee" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
-              gap: 48,
-            }}
-          >
-            {values.map((v, i) => (
-              <div key={v.title}>
-                <p
-                  style={{
-                    fontSize: 13,
-                    color: "#ccc",
-                    fontWeight: 500,
-                    marginBottom: 16,
-                  }}
-                >
-                  0{i + 1}
-                </p>
-                <h3
-                  style={{
-                    fontSize: 20,
-                    fontWeight: 600,
-                    color: "#171717",
-                    marginBottom: 12,
-                  }}
-                >
-                  {v.title}
-                </h3>
-                <p style={{ color: "#666", fontSize: 14, lineHeight: 1.5 }}>
-                  {v.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <div className="bg-white">
+      <PageHeader
+        eyebrow="Who we are"
+        title="A Nigerian product company"
+        highlight="product company"
+        intro={company.summary}
+      />
 
       {/* Story */}
-      <section style={{ padding: "80px 32px", borderTop: "1px solid #eee" }}>
-        <div
-          style={{
-            maxWidth: 1280,
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: 80,
-            alignItems: "start",
-          }}
-        >
-          <div>
-            <h2
-              style={{
-                fontSize: "clamp(32px, 5vw, 44px)",
-                fontWeight: 600,
-                letterSpacing: "-0.02em",
-                color: "#171717",
-                marginBottom: 24,
-              }}
-            >
-              Started with a single product.
-              <br />
-              Now building six.
-            </h2>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-            <p style={{ color: "#666", fontSize: 15, lineHeight: 1.6 }}>
-              Logizon started with a simple observation: Africa's students were
-              being underserved by outdated exam prep tools. We built PassCBT to
-              fix that — and it worked. Students across Nigeria now use it to
-              prepare for WAEC and JAMB.
+      <section className="bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+          <div className="space-y-6 text-base leading-relaxed text-slate-600">
+            <p>
+              Logizon Technologies builds software from{" "}
+              {company.location}. We are a product company: we design, build,
+              ship and support our own applications rather than handing them off
+              at launch.
             </p>
-            <p style={{ color: "#666", fontSize: 15, lineHeight: 1.6 }}>
-              That success gave us the confidence to build more. Today, Logizon
-              spans six divisions with products touching millions of lives —
-              from how churches manage their members to how traders get paid on
-              Instagram.
+            <p>
+              Our flagship is{" "}
+              <Link
+                href="/products/examsling"
+                className="font-semibold text-[#6C5CE7] underline decoration-[#6C5CE7]/30 underline-offset-4 hover:decoration-[#6C5CE7]"
+              >
+                ExamSling
+              </Link>
+              , a computer-based testing platform for schools. It came out of a
+              simple observation: most exam software assumes a stable internet
+              connection, and most Nigerian schools cannot assume one. So
+              ExamSling runs the entire exam over the school&apos;s own network.
+              Nothing about exam day depends on a line that might not be there.
             </p>
-            <p style={{ color: "#666", fontSize: 15, lineHeight: 1.6 }}>
-              We are still building. The mission hasn't changed: write software
-              that works for Africa.
+            <p>
+              The same thinking runs through the rest of what we build — payment
+              infrastructure, identity and licensing, custom products for other
+              companies. Software that keeps working when the conditions are not
+              ideal, because the conditions are rarely ideal.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Divisions overview */}
-      <section style={{ padding: "80px 32px", borderTop: "1px solid #eee" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: 1,
-              background: "#eee",
-              border: "1px solid #eee",
-              borderRadius: 12,
-              overflow: "hidden",
-            }}
-          >
-            {[
-              {
-                label: "Edutech",
-                desc: "Exam prep, school software, AI tutors",
-                href: "/divisions/edutech",
-              },
-              {
-                label: "Fintech",
-                desc: "Payments, e-commerce, crowdfunding",
-                href: "/divisions/fintech",
-              },
-              {
-                label: "FaithTech",
-                desc: "Church and ministry management tools",
-                href: "/divisions/faithtech",
-              },
-              {
-                label: "Logistics",
-                desc: "On-demand delivery and tracking",
-                href: "/divisions/logistics",
-              },
-              {
-                label: "For Developers",
-                desc: "APIs, identity, and infrastructure",
-                href: "/divisions/developers",
-              },
-              {
-                label: "For Companies",
-                desc: "Custom software and digital products",
-                href: "/divisions/companies",
-              },
-            ].map((div) => (
-              <a
-                key={div.label}
-                href={div.href}
-                style={{
-                  padding: "32px 28px",
-                  background: "white",
-                  textDecoration: "none",
-                  borderRight: "1px solid #eee",
-                  borderBottom: "1px solid #eee",
-                }}
+      {/* Principles */}
+      <section className="bg-[#FAFBFF] py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-4xl lg:text-[42px]">
+              How we <span className="brush-highlight">work</span>
+            </h2>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {principles.map(({ icon: Icon, title, body }) => (
+              <article
+                key={title}
+                className="rounded-3xl border border-slate-200/80 bg-white p-8"
               >
-                <p
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 600,
-                    letterSpacing: "1px",
-                    color: "#999",
-                    marginBottom: 12,
-                  }}
-                >
-                  {div.label}
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EDE9FE] text-[#6C5CE7]">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </div>
+                <h3 className="font-display mt-5 text-lg font-bold text-[#1E1B4B]">
+                  {title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  {body}
                 </p>
-                <p style={{ color: "#333", fontSize: 13, lineHeight: 1.5 }}>
-                  {div.desc}
-                </p>
-              </a>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Careers */}
-      <section style={{ padding: "80px 32px", borderTop: "1px solid #eee" }}>
-        <div style={{ maxWidth: 800, margin: "0 auto", textAlign: "center" }}>
-          <h2
-            style={{
-              fontSize: "clamp(32px, 5vw, 44px)",
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-              color: "#171717",
-              marginBottom: 20,
-            }}
-          >
-            Join the team.
+      {/* CTA */}
+      <section className="bg-white py-20 md:py-24">
+        <div className="mx-auto max-w-3xl px-6 text-center lg:px-8">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#1E1B4B] sm:text-3xl">
+            Want to work with us?
           </h2>
-          <p
-            style={{
-              color: "#666",
-              fontSize: 16,
-              lineHeight: 1.5,
-              marginBottom: 40,
-            }}
-          >
-            We are always looking for exceptional engineers, designers, and
-            operators who want to build for Africa.
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-600">
+            Whether you run a school looking at ExamSling or a business with a
+            product to build, start with a conversation.
           </p>
-          <a
+          <Link
             href="/contact"
-            style={{
-              display: "inline-block",
-              background: "#171717",
-              color: "white",
-              padding: "12px 32px",
-              borderRadius: 30,
-              textDecoration: "none",
-              fontSize: 14,
-              fontWeight: 500,
-            }}
+            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-[#6C5CE7] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-200 transition-all hover:-translate-y-0.5 hover:bg-[#5A45E4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6C5CE7]"
           >
-            Get In Touch
-          </a>
+            Get in touch
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

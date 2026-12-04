@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, WifiOff, ShieldCheck, Clock } from "lucide-react";
 import ExamControlRoom from "./ExamControlRoom";
+import SectionDecor from "../ui/SectionDecor";
 
 /**
  * Homepage hero. Logizon leads, ExamSling is the proof.
@@ -9,24 +10,17 @@ import ExamControlRoom from "./ExamControlRoom";
 export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#FAFBFF] via-white to-white pt-16 pb-20 md:pt-24 md:pb-28">
+      <SectionDecor variant="hero" />
       {/* Ambient glow */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-[#6C5CE7]/10 via-[#6C5CE7]/5 to-[#FBBF24]/10 blur-3xl"
       />
 
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
         {/* Copy */}
         <div className="lg:col-span-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            Building from Lagos, Nigeria
-          </span>
-
-          <h1 className="font-display mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1E1B4B] sm:text-5xl lg:text-[56px]">
+          <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1E1B4B] sm:text-5xl lg:text-[56px]">
             Software built in Nigeria, for how Africa{" "}
             <span className="brush-highlight">actually works</span>.
           </h1>

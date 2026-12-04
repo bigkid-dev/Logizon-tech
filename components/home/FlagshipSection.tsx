@@ -2,12 +2,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { examslingFeatures, flagship } from "@/lib/content";
 import Icon, { type IconName } from "../ui/Icon";
+import SectionDecor from "../ui/SectionDecor";
 
 /** The ExamSling spotlight — the centrepiece of the homepage. */
 export default function FlagshipSection() {
   return (
-    <section id="examsling" className="relative bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="examsling" className="relative bg-white py-20 md:py-28 overflow-hidden">
+      <SectionDecor variant="alt" />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#EDE9FE] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#6C5CE7]">

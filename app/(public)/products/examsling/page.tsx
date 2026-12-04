@@ -13,7 +13,6 @@ import {
   Palette,
   ClipboardList,
   BookOpen,
-  GraduationCap,
   Presentation,
   Fingerprint,
   Wallet,
@@ -164,12 +163,7 @@ export default function ExamSlingPage() {
 
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#EDE9FE] px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#6C5CE7]">
-              <GraduationCap className="h-3.5 w-3.5" />
-              A Logizon product
-            </span>
-
-            <h1 className="font-display mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1E1B4B] sm:text-5xl lg:text-[56px]">
+            <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-[#1E1B4B] sm:text-5xl lg:text-[56px]">
               The system your school{" "}
               <span className="brush-highlight">runs on</span>.
             </h1>

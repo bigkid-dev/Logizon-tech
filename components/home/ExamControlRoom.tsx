@@ -20,15 +20,17 @@ const navSections = [
 ];
 
 const stats = [
-  { icon: Users, value: "1", label: "Writing now" },
-  { icon: Clock, value: "2", label: "Active exams" },
-  { icon: GraduationCap, value: "9", label: "Students" },
+  { icon: Users, value: "539", label: "Writing now" },
+  { icon: Clock, value: "12", label: "Active exams" },
+  { icon: GraduationCap, value: "743", label: "Students" },
   { icon: Database, value: "3,787", label: "Questions" },
 ];
 
 const liveExams = [
-  { name: "Business Studies Theory", meta: "0 writing · 0 submitted" },
-  { name: "Biology — Exam", meta: "1 writing · 0 submitted" },
+  { name: "Business Studies Theory", meta: "184 writing · 32 submitted" },
+  { name: "Biology — Exam", meta: "147 writing · 9 submitted" },
+  { name: "Further Mathematics", meta: "126 writing · 41 submitted" },
+  { name: "Economics — Objective", meta: "82 writing · 55 submitted" },
 ];
 
 export default function ExamControlRoom() {
@@ -93,7 +95,7 @@ export default function ExamControlRoom() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[9px] font-semibold text-slate-600">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                LAN 10.27.253.94:4700
+                LAN 192.168.1.50:4700
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[9px] font-semibold text-slate-500">
                 <Radio className="h-2.5 w-2.5 text-[#6C5CE7]" aria-hidden />
@@ -137,7 +139,7 @@ export default function ExamControlRoom() {
                 {liveExams.map((exam) => (
                   <li
                     key={exam.name}
-                    className="flex items-center gap-2 rounded-lg border-l-[3px] border-[#6C5CE7] bg-[#F8F9FE] px-2 py-1.5"
+                    className="flex items-center gap-2 rounded-lg bg-[#F8F9FE] px-2 py-1.5"
                   >
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5">

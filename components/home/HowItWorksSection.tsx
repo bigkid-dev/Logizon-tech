@@ -1,3 +1,5 @@
+import SectionDecor from "../ui/SectionDecor";
+
 /**
  * The ExamSling exam-day sequence. Explains the product as a process,
  * which is how school administrators actually evaluate it.
@@ -28,8 +30,9 @@ const steps = [
 
 export default function HowItWorksSection() {
   return (
-    <section className="relative bg-[#FAFBFF] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section className="relative bg-[#FAFBFF] py-20 md:py-28 overflow-hidden">
+      <SectionDecor variant="soft" />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#1E1B4B] sm:text-4xl lg:text-[42px]">
             From question bank to results in{" "}

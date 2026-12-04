@@ -112,7 +112,15 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </p>
-          <p>Built in {company.location}.</p>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/products/examsling/privacy"
+              className="transition-colors hover:text-[#6C5CE7]"
+            >
+              Privacy policy
+            </Link>
+            <span>Built in {company.location}.</span>
+          </div>
         </div>
       </div>
     </footer>

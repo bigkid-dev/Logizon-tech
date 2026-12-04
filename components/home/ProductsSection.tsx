@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { products } from "@/lib/content";
+import SectionDecor from "../ui/SectionDecor";
 
 const statusStyles: Record<string, string> = {
   Live: "bg-emerald-50 text-emerald-700",
@@ -13,8 +14,9 @@ export default function ProductsSection() {
   const [lead, ...rest] = products;
 
   return (
-    <section id="products" className="relative bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="products" className="relative bg-white py-20 md:py-28 overflow-hidden">
+      <SectionDecor variant="alt" />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#1E1B4B] sm:text-4xl lg:text-[42px]">
             One company, several{" "}

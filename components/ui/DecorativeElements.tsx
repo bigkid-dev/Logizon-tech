@@ -66,25 +66,28 @@ export function YellowPlus({ className = "w-5 h-5 text-amber-400" }: { className
   );
 }
 
+/**
+ * The Logizon mark: navy rounded square, white "L", teal dot.
+ * Drawn as SVG (rather than using /logizon-logo.png) so it stays crisp at
+ * favicon-to-hero sizes — the PNG is a full lockup with heavy whitespace
+ * padding, which renders tiny inside a 36px navbar slot and duplicates the
+ * "Logizon" wordmark that already sits beside it.
+ */
 export function BrandLogo({ className = "w-8 h-8" }: { className?: string }) {
   return (
-    <div className={`relative flex items-center justify-center ${className}`}>
-      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-sm">
-        <rect width="44" height="44" rx="12" fill="#6C5CE7" />
-        <path
-          d="M14 16C14 13.7909 15.7909 12 18 12H24C27.3137 12 30 14.6863 30 18C30 20.8 28.1 23.1 25.5 23.8C28.5 24.6 30.5 27.3 30.5 30.5C30.5 34.1 27.6 37 24 37H16C14.8954 37 14 36.1046 14 35V16Z"
-          fill="white"
-          fillOpacity="0.15"
-        />
-        <path
-          d="M17 15C17 13.8954 17.8954 13 19 13H24C26.7614 13 29 15.2386 29 18C29 20.7614 26.7614 23 24 23H17V15Z"
-          fill="white"
-        />
-        <path
-          d="M20 22H25C27.7614 22 30 24.2386 30 27C30 29.7614 27.7614 32 25 32H19C17.8954 32 17 31.1046 17 30V22H20Z"
-          fill="#FBBF24"
-        />
-      </svg>
-    </div>
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Logizon"
+      className={className}
+    >
+      <rect width="100" height="100" rx="22" fill="#1B2559" />
+      {/* L */}
+      <path d="M19 18.5h19.1v46.6H64.3v15.1H19V18.5z" fill="#ffffff" />
+      {/* Dot */}
+      <circle cx="69.5" cy="31.3" r="11.4" fill="#2BB596" />
+    </svg>
   );
 }

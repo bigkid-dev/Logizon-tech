@@ -1,11 +1,13 @@
 import { capabilities } from "@/lib/content";
 import Icon, { type IconName } from "../ui/Icon";
+import SectionDecor from "../ui/SectionDecor";
 
 /** What Logizon does as an engineering company. */
 export default function CapabilitiesSection() {
   return (
-    <section id="capabilities" className="relative bg-[#FAFBFF] py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="capabilities" className="relative bg-[#FAFBFF] py-20 md:py-28 overflow-hidden">
+      <SectionDecor variant="corner" />
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#1E1B4B] sm:text-4xl lg:text-[42px]">
             What we <span className="brush-highlight">build</span>
